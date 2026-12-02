@@ -35,6 +35,7 @@ REMOTE_PKGS=(
   com.android.managedprovisioning
   com.android.remoteprovisioner
   com.gemalto.odc.lpa.consumer.app     # eSIM LPA de Thales/Gemalto
+  com.sunmi.dataService                # telemetría de Sunmi
 )
 
 GOOGLE_PKGS=(

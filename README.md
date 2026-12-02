@@ -6,7 +6,46 @@ bootloader bloqueado) por `adb`, y instalación de Loyverse POS y RustDesk.
 Objetivo: que el terminal no tenga **ninguna vía de control remoto** salvo RustDesk, ni
 servicios de Google, sin romper la impresora, el escáner ni el arranque.
 
-## Uso
+## Asistente (recomendado)
+
+Un ejecutable para Windows, macOS y Linux que guía todo el proceso: elegir el terminal
+(Sunmi V3H o iMin Swift 2 Pro), restablecer de fábrica, primer arranque sin cuenta de Google,
+opciones de desarrollador, conexión por cable o wifi, limpieza según el modelo, RustDesk (y
+Loyverse si hay APK) y verificación con reinicio.
+
+Descarga el de tu sistema en **Releases** (o en la pestaña Actions, artefacto
+`asistente-tpv`) y ábrelo:
+
+| Sistema | Archivo |
+| --- | --- |
+| Windows | `asistente-tpv-windows-amd64.exe` (doble clic) |
+| macOS Apple Silicon / Intel | `asistente-tpv-darwin-arm64` / `asistente-tpv-darwin-amd64` |
+| Linux | `asistente-tpv-linux-amd64` |
+
+En macOS y Linux, desde una terminal:
+
+```bash
+chmod +x asistente-tpv-darwin-arm64 && xattr -d com.apple.quarantine asistente-tpv-darwin-arm64 2>/dev/null; ./asistente-tpv-darwin-arm64
+```
+
+- Si no tienes `adb`, ofrece descargar las platform-tools oficiales de Google.
+- RustDesk: usa el `rustdesk*.apk` más reciente de Descargas o de la carpeta del asistente;
+  si no hay, baja la última versión de GitHub para la arquitectura del terminal.
+- Por defecto el reset se hace activando primero la depuración USB: el ordenador manda el
+  terminal a recovery (`adb reboot recovery`) y solo hay que usar los botones dentro del menú.
+  Si el terminal no arranca o está bloqueado, guía la combinación de botones.
+- Las listas de paquetes de cada modelo están en `asistente/perfiles.go`.
+- Para sacar una versión nueva: `git tag v0.2.0 && git push origin v0.2.0` (el workflow
+  compila y publica la release).
+
+### Con Claude Code
+
+El repo trae la skill `preparar-tpv` (`.claude/skills/`). Abre Claude Code en esta carpeta,
+conecta el terminal y pide "prepara este TPV": hace el mismo proceso ejecutando él los `adb`
+y diciéndote qué pulsar. Para tenerla en cualquier carpeta, copia
+`.claude/skills/preparar-tpv` a `~/.claude/skills/` (sigue leyendo las listas de este repo).
+
+## Script (solo Sunmi V3H)
 
 ```bash
 adb devices -l                       # localizar el serial del TPV
@@ -23,8 +62,8 @@ Solo tres categorías; todo lo demás se deja como está.
 1. **Control remoto / MDM del fabricante** (`pm uninstall --user 0`): Remote Assistance
    (`com.sunmi.remotecontrol.pro`), TMS (`com.sunmi.tmservice`), OS Manager, el canal push
    `sunmi.remotemanager`, Pos Steward (`com.sunmi.monitor`), `baseservice`, OTA, App Store
-   (`woyou.market`), remote SIM lock, `managedprovisioning`, `remoteprovisioner` y el eSIM
-   de Gemalto.
+   (`woyou.market`), remote SIM lock, `managedprovisioning`, `remoteprovisioner`, el eSIM
+   de Gemalto y la telemetría de Sunmi (`com.sunmi.dataService`).
 2. **Apps de Google**: Chrome, Maps, Gmail, YouTube, Fotos, Drive, Calendar, Keep, Meet,
    buscador, Android Auto, Bienestar digital, Mensajes, Teléfono, Contactos, Reloj, Device
    Health Services, etc.
@@ -34,12 +73,6 @@ Solo tres categorías; todo lo demás se deja como está.
 Además **deshabilita** (`pm disable-user`) `partnersetup` y `setupwizard`, que sin GMS fallan
 en bucle.
 
-La telemetría de Sunmi (`com.sunmi.dataService`) se quitó a mano en el V3H y no está en el
-script:
-
-```bash
-adb -s <serial> shell pm uninstall --user 0 com.sunmi.dataService
-```
 
 ## Lo que NUNCA se quita
 
