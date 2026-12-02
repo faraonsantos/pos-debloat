@@ -42,7 +42,7 @@ sabido.
      sale `unauthorized`, que acepte el aviso en la pantalla marcando "Permitir siempre".
      Cuando esté como `device`, avisa de que se borrará todo, confirma y ejecuta
      `adb -s <serial> reboot recovery`.
-   - Si no arranca o está bloqueado: apagado del todo, mantener POWER + VOLUMEN ABAJO hasta
+   - Si no arranca o está bloqueado: apagado del todo, mantener POWER + VOLUMEN ARRIBA hasta
      que salga la pantalla "No command". Es igual en el Sunmi y en el iMin.
 3. **Recovery**: en la pantalla "No command" (el Android con la tapa abierta), mantener POWER
    y dar un solo toque a VOLUMEN ARRIBA. En el menú, los botones de volumen mueven y POWER elige: "Wipe

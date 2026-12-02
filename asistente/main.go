@@ -146,7 +146,7 @@ func restablecer(a *ADB, p Perfil) {
 func instruccionesBotones() {
 	instrucciones(
 		"Apaga el terminal del todo (mantén POWER → Apagar).",
-		"Mantén pulsados a la vez POWER y VOLUMEN ABAJO hasta que salga la pantalla \"No command\" (el Android con la tapa abierta), y suelta.",
+		"Mantén pulsados a la vez POWER y VOLUMEN ARRIBA hasta que salga la pantalla \"No command\" (el Android con la tapa abierta), y suelta.",
 	)
 }
 
