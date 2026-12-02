@@ -134,7 +134,7 @@ func restablecer(a *ADB, p Perfil) {
 
 	titulo(4, totalPasos, "Menú de recovery")
 	instrucciones(
-		"Si sale el robot tumbado con \"No command\": mantén pulsado POWER y, sin soltarlo, da un toque a VOLUMEN ARRIBA. Suelta los dos.",
+		"En la pantalla \"No command\" (el Android con la tapa abierta): mantén pulsado POWER y, sin soltarlo, da un solo toque a VOLUMEN ARRIBA. Suelta los dos.",
 		"En el menú: los botones de volumen mueven la selección y POWER elige.",
 		"Elige \"Wipe data/factory reset\" y después \"Factory data reset\" (o \"Yes\").",
 		"Cuando termine (abajo pone \"Data wipe complete\"), elige \"Reboot system now\".",
@@ -146,10 +146,8 @@ func restablecer(a *ADB, p Perfil) {
 func instruccionesBotones() {
 	instrucciones(
 		"Apaga el terminal del todo (mantén POWER → Apagar).",
-		"Mantén pulsados a la vez POWER y VOLUMEN ARRIBA hasta que salga el logo, y suelta.",
-		"Si arranca normal en vez de entrar en recovery, apágalo y prueba con POWER + VOLUMEN ABAJO.",
+		"Mantén pulsados a la vez POWER y VOLUMEN ABAJO hasta que salga la pantalla \"No command\" (el Android con la tapa abierta), y suelta.",
 	)
-	info("Si sale un menú \"Select Boot Mode\": volumen arriba para marcar \"Recovery Mode\" y volumen abajo para entrar.")
 }
 
 func primerArranque() {
