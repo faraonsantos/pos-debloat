@@ -1,6 +1,10 @@
 package main
 
-import "testing"
+import (
+	"bytes"
+	"os"
+	"testing"
+)
 
 func TestNingunPerfilTocaPaquetesProtegidos(t *testing.T) {
 	for _, p := range perfiles {
@@ -28,5 +32,17 @@ func TestCoincide(t *testing.T) {
 	}
 	if !imin.Coincide("alps", "alps", "I23M02") || !imin.Coincide("iMin", "", "") || imin.Coincide("SUNMI", "SUNMI", "V3") {
 		t.Error("huellas de iMin")
+	}
+}
+
+// La skill lleva su propia copia de las listas; tiene que coincidir con perfiles.go.
+func TestSkillSincronizada(t *testing.T) {
+	ruta := "../.claude/skills/preparar-tpv/perfiles.json"
+	actual, err := os.ReadFile(ruta)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(actual, perfilesJSON()) {
+		t.Fatalf("%s no coincide con perfiles.go; regenera con: go run . -exportar-perfiles > %s", ruta, ruta)
 	}
 }

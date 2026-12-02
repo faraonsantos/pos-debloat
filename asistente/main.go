@@ -16,6 +16,10 @@ const totalPasos = 10
 var version = "dev"
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "-exportar-perfiles" {
+		os.Stdout.Write(perfilesJSON())
+		return
+	}
 	prepararConsola()
 	defer func() {
 		if pausaAlSalir {

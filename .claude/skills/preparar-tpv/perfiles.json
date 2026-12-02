@@ -1,0 +1,141 @@
+{
+  "_nota": "Generado desde asistente/perfiles.go con: go run ./asistente -exportar-perfiles. No editar a mano.",
+  "bootloop": [
+    "com.google.android.packageinstaller",
+    "com.google.android.permissioncontroller",
+    "com.google.android.ext.services",
+    "com.google.android.ext.shared",
+    "com.google.android.sdksandbox",
+    "com.google.android.connectivity.resources"
+  ],
+  "perfiles": [
+    {
+      "id": "sunmi-v3h",
+      "nombre": "Sunmi V3H",
+      "huellas": [
+        "sunmi"
+      ],
+      "desinstalar": [
+        "com.sunmi.remotecontrol.pro",
+        "com.sunmi.tmservice",
+        "com.sunmi.osmanager",
+        "sunmi.remotemanager",
+        "com.sunmi.monitor",
+        "com.sunmi.baseservice",
+        "com.sunmi.ota",
+        "woyou.market",
+        "com.qualcomm.qti.remoteSimlockAuth",
+        "com.android.managedprovisioning",
+        "com.android.remoteprovisioner",
+        "com.gemalto.odc.lpa.consumer.app",
+        "com.sunmi.dataService",
+        "com.google.android.apps.youtube.music",
+        "com.google.android.apps.photos",
+        "com.google.android.apps.maps",
+        "com.google.android.apps.tachyon",
+        "com.google.android.youtube",
+        "com.google.android.videos",
+        "com.google.android.keep",
+        "com.google.android.gm",
+        "com.google.android.googlequicksearchbox",
+        "com.google.android.calendar",
+        "com.google.android.apps.docs",
+        "com.android.chrome",
+        "com.google.android.projection.gearhead",
+        "com.google.android.apps.wellbeing",
+        "com.google.android.apps.safetyhub",
+        "com.google.android.apps.restore",
+        "com.google.android.feedback",
+        "com.android.egg",
+        "com.google.android.printservice.recommendation",
+        "com.google.android.apps.messaging",
+        "com.google.android.dialer",
+        "com.google.android.contacts",
+        "com.google.android.deskclock",
+        "com.google.android.apps.turbo"
+      ],
+      "play_services": [
+        "com.google.android.gms.supervision",
+        "com.google.android.gms.location.history",
+        "com.android.vending",
+        "com.google.android.gms",
+        "com.google.android.gsf"
+      ],
+      "deshabilitar": [
+        "com.google.android.partnersetup",
+        "com.google.android.setupwizard"
+      ],
+      "conservar_datos": false,
+      "impresora": "woyou.aidlservice.jiuiv5",
+      "proteger": [
+        "woyou.aidlservice.jiuiv5",
+        "com.sunmi.printer.firmware",
+        "com.sunmi.scanner",
+        "com.sunmi.pay.hardware_v3",
+        "com.sunmi.cit",
+        "com.sunmi.factory.tool",
+        "com.sunmi.toolbox",
+        "com.android.bluetooth",
+        "com.google.android.webview"
+      ]
+    },
+    {
+      "id": "imin-swift2-pro",
+      "nombre": "iMin Swift 2 Pro",
+      "huellas": [
+        "imin",
+        "i23m0"
+      ],
+      "desinstalar": [
+        "com.google.android.apps.youtube.music",
+        "com.google.android.apps.photos",
+        "com.google.android.apps.maps",
+        "com.google.android.apps.tachyon",
+        "com.google.android.youtube",
+        "com.google.android.videos",
+        "com.google.android.keep",
+        "com.google.android.gm",
+        "com.google.android.googlequicksearchbox",
+        "com.google.android.calendar",
+        "com.google.android.apps.docs",
+        "com.android.chrome",
+        "com.google.android.projection.gearhead",
+        "com.google.android.apps.wellbeing",
+        "com.google.android.apps.safetyhub",
+        "com.google.android.apps.restore",
+        "com.google.android.feedback",
+        "com.android.fmradio",
+        "com.android.egg",
+        "com.google.android.printservice.recommendation"
+      ],
+      "play_services": [
+        "com.google.android.gms.supervision",
+        "com.google.android.gms.location.history",
+        "com.android.vending",
+        "com.google.android.gms",
+        "com.google.android.gsf"
+      ],
+      "deshabilitar": [
+        "com.neostra.update",
+        "com.google.android.euicc",
+        "com.google.android.apps.messaging",
+        "com.google.android.dialer",
+        "com.android.stk",
+        "com.google.android.setupwizard",
+        "com.google.android.partnersetup"
+      ],
+      "conservar_datos": true,
+      "impresora": "com.imin.printerservice",
+      "proteger": [
+        "com.imin.printerservice",
+        "com.imin.logger",
+        "com.android.bluetooth",
+        "com.google.android.inputmethod.latin",
+        "com.google.android.webview",
+        "com.android.nfc",
+        "com.android.se",
+        "com.android.managedprovisioning"
+      ]
+    }
+  ]
+}

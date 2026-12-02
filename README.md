@@ -38,12 +38,24 @@ chmod +x asistente-tpv-darwin-arm64 && xattr -d com.apple.quarantine asistente-t
 - Para sacar una versión nueva: `git tag v0.2.0 && git push origin v0.2.0` (el workflow
   compila y publica la release).
 
-### Con Claude Code
+### Con Claude Code (para cualquier ordenador)
 
-El repo trae la skill `preparar-tpv` (`.claude/skills/`). Abre Claude Code en esta carpeta,
-conecta el terminal y pide "prepara este TPV": hace el mismo proceso ejecutando él los `adb`
-y diciéndote qué pulsar. Para tenerla en cualquier carpeta, copia
-`.claude/skills/preparar-tpv` a `~/.claude/skills/` (sigue leyendo las listas de este repo).
+La skill `preparar-tpv` hace el mismo proceso desde Claude Code: Claude ejecuta los `adb` y
+va diciendo qué pulsar. Es autocontenida (`SKILL.md` + `perfiles.json`), así que funciona en
+cualquier PC sin este repo. Hace falta Claude Code en ese ordenador (la app de escritorio o
+la terminal), porque `adb` tiene que correr donde está enchufado el TPV; en claude.ai web no
+sirve.
+
+Instalarla: descarga `skill-preparar-tpv.zip` de Releases y descomprímelo dentro de la
+carpeta de skills del usuario, de modo que quede `.../skills/preparar-tpv/SKILL.md`:
+
+- Windows: `%USERPROFILE%\.claude\skills\`
+- macOS y Linux: `~/.claude/skills/`
+
+Después, con el TPV conectado, abrir Claude Code y pedir "prepara este TPV" (o `/preparar-tpv`).
+
+`perfiles.json` se genera desde `asistente/perfiles.go` (`go run ./asistente -exportar-perfiles
+> .claude/skills/preparar-tpv/perfiles.json`) y las pruebas fallan si no coinciden.
 
 ## Script (solo Sunmi V3H)
 

@@ -2,7 +2,7 @@ name: Asistente
 
 on:
   push:
-    paths: ["asistente/**", ".github/workflows/asistente.yml"]
+    paths: ["asistente/**", ".claude/skills/**", ".github/workflows/asistente.yml"]
     tags: ["v*"]
   workflow_dispatch:
 
@@ -31,6 +31,8 @@ jobs:
               -ldflags "-s -w -X main.version=$version" \
               -o "../dist/asistente-tpv-$os-$arch$ext" .
           done
+      - name: Empaquetar la skill de Claude Code
+        run: cd .claude/skills && zip -r ../../dist/skill-preparar-tpv.zip preparar-tpv
       - uses: actions/upload-artifact@v4
         with:
           name: asistente-tpv

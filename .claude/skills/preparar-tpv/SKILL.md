@@ -1,68 +1,101 @@
 ---
 name: preparar-tpv
-description: Guía al usuario para restablecer de fábrica un TPV Android (Sunmi V3H, iMin Swift 2 Pro) y lo deja limpio por adb - sin control remoto del fabricante, sin Google ni Play Services, con RustDesk (y Loyverse si hay APK). Usar cuando pida preparar, limpiar, debloatear o "hacerle lo de siempre" a un Sunmi o un iMin.
+description: Guía para restablecer de fábrica un TPV Android (Sunmi V3H, iMin Swift 2 Pro) y dejarlo limpio por adb - sin control remoto del fabricante, sin Google ni Play Services, con RustDesk (y Loyverse si hay APK). Usar cuando pidan preparar, limpiar, debloatear, formatear o "hacerle lo de siempre" a un Sunmi o un iMin conectado al ordenador.
 ---
 
 # Preparar un TPV Android
 
-Haces lo mismo que el asistente `asistente/` de este repo, pero ejecutando tú los `adb` y
-diciéndole al usuario qué pulsar en el terminal. Habla en español y da las instrucciones del
-terminal numeradas y cortas; espera a que confirme antes de seguir.
+Guías a la persona por el proceso completo: tú ejecutas los `adb` en este ordenador y le dices
+qué pulsar en el terminal. Habla en español, con instrucciones del terminal numeradas y
+cortas, y espera a que confirme antes de seguir. Puede que no sea técnica: no des nada por
+sabido.
 
-**Las listas de paquetes no están aquí**: léelas siempre de `asistente/perfiles.go` del repo
-pos-debloat (si no estás dentro, búscalo en `~/Proyectos/pos-debloat`; si no lo encuentras,
-para y pídeselo al usuario) (perfil,
-`Desinstalar`, `PlayServices`, `Deshabilitar`, `ConservarDatos`, `Impresora`, `Proteger`, y la
-lista `bootloop`). No añadas ni quites paquetes por tu cuenta; si el usuario pide cambiar algo,
-cámbialo en `perfiles.go` y en el script correspondiente.
+## Antes de empezar
+
+- **Listas de paquetes**: están en `perfiles.json`, en la misma carpeta que este `SKILL.md`.
+  Léelo al empezar. No añadas ni quites paquetes por tu cuenta; si un terminal tiene algo
+  raro, pregunta.
+- **Sistema operativo**: mira en qué estás (Windows, macOS o Linux) y usa sus comandos. En
+  Windows usa PowerShell y `adb.exe`; las rutas de usuario son `$env:USERPROFILE`.
+- **adb**: prueba `adb version`. Si no está, descarga las platform-tools oficiales de Google en
+  una carpeta del usuario (no hace falta instalar nada) y usa esa ruta:
+  - Windows: https://dl.google.com/android/repository/platform-tools-latest-windows.zip
+  - macOS: https://dl.google.com/android/repository/platform-tools-latest-darwin.zip
+  - Linux: https://dl.google.com/android/repository/platform-tools-latest-linux.zip
 
 ## Reglas que no se saltan
 
-- Todo `adb` con `-s <serial>`: suele haber más de un dispositivo conectado (p. ej. el iMin D4
-  del local). Antes de cualquier cosa destructiva, confirma serial y modelo con el usuario.
-- Nunca desinstales ni deshabilites nada de `bootloop` ni de `Proteger`: el terminal entra en
-  bootloop y solo se sale con un restablecimiento de fábrica.
-- Nunca pidas ni escribas contraseñas de cuentas en el chat.
+- Todo `adb` con `-s <serial>`: puede haber otro dispositivo conectado (por ejemplo un TPV del
+  local). Antes de cualquier paso que borre o desinstale, confirma serial y modelo.
+- Nunca desinstales ni deshabilites nada de `bootloop` ni de `proteger` del perfil: el
+  terminal entra en bootloop y solo se arregla con otro restablecimiento de fábrica.
+- Nunca pidas ni escribas contraseñas en el chat.
 
 ## Pasos
 
-1. **Terminal**: pregunta si es Sunmi V3H o iMin Swift 2 Pro y carga su perfil.
-2. **adb**: comprueba `adb version`. Si no está, dile cómo instalar las platform-tools.
-3. **Restablecer de fábrica** (salvo que diga que ya está restablecido y con depuración):
-   - Por defecto: que active ya las opciones de desarrollador (Ajustes → Acerca del dispositivo
-     → 7 toques en "Número de compilación") y la depuración USB, y lo conecte. Cuando aparezca
-     como `device`, confirma que se borrará todo y ejecuta `adb -s <serial> reboot recovery`.
-   - Si no arranca o está bloqueado: apagado, POWER + VOLUMEN ARRIBA hasta el logo (si arranca
-     normal, POWER + VOLUMEN ABAJO). Si sale "Select Boot Mode": volumen arriba marca, volumen
-     abajo entra.
-   - En recovery: en "No command", mantener POWER y dar un toque a VOLUMEN ARRIBA. Volumen para
-     moverse, POWER para elegir: "Wipe data/factory reset" → "Factory data reset" → "Reboot
-     system now".
-4. **Primer arranque**: idioma, wifi, **ninguna cuenta de Google** (Omitir en todo), sin bloqueo
-   de pantalla, hasta el escritorio.
-5. **Depuración otra vez** (el reset la borra): opciones de desarrollador, depuración USB y, si
-   la quiere, depuración inalámbrica. Por cable es lo recomendable: la inalámbrica se cae cuando
-   reinicia `system_server`. Inalámbrica: `adb pair IP:puerto código` y `adb connect IP:puerto`.
-6. **Comprobaciones**: `getprop ro.product.manufacturer/brand/model` debe encajar con el perfil;
-   `dumpsys device_policy` sin administradores (si hay, se desactivan a mano en Ajustes →
-   Seguridad → Administradores de dispositivos; adb no puede); `dumpsys account` con 0 cuentas.
-7. **Limpieza**: de las listas, solo lo que esté en `pm list packages --user 0`.
-   `pm uninstall [-k si ConservarDatos] --user 0 <pkg>` para `Desinstalar` y luego
-   `PlayServices` (siempre al final), y `pm disable-user --user 0 <pkg>` para `Deshabilitar`.
-   Después **espera 30 s y `adb shell sync`**: Android guarda las desinstalaciones con retardo y
-   el siguiente paso puede tumbar `system_server`.
-8. **Apps**: `settings put global verifier_verify_adb_installs 0`. RustDesk: el APK más reciente
-   `rustdesk*.apk` de `~/Descargas`/`~/Downloads`, o el de la última release de
-   github.com/rustdesk/rustdesk para la ABI (`ro.product.cpu.abi`: arm64-v8a → `aarch64`,
-   armeabi-v7a → `armv7`, si no `universal`). Loyverse solo si hay `Loyverse*.apk`.
-   El primer `adb install` sin Play Services suele fallar porque `system_server` se reinicia
-   una vez: espera ~15 s, a que `sys.boot_completed` sea 1, y reintenta (hasta 3 veces). Luego
-   `cmd deviceidle whitelist +<paquete>` para RustDesk y Loyverse.
-9. **Verificación**: ningún paquete de las listas instalado (si alguno ha vuelto, quítalo otra
-   vez, espera 30 s y `sync`), los de `Deshabilitar` en `pm list packages -d`, el paquete de
-   `Impresora` presente, RustDesk instalado, sin administradores. Ofrece reiniciar y repetir la
-   verificación, y mirar `logcat -b crash -d` por apps que fallen en bucle.
-10. **Final**: que abra RustDesk y le dé los permisos (captura y accesibilidad), que inicie
-    sesión en Loyverse y, si quiere, que desactive la depuración.
+1. **Terminal**: pregunta si es un Sunmi V3H o un iMin Swift 2 Pro y usa ese perfil.
+2. **Restablecer de fábrica** (salvo que ya esté restablecido, sin cuenta de Google y con la
+   depuración activada; entonces ve al paso 5):
+   - **Por defecto**, si el terminal arranca: que active ya las opciones de desarrollador
+     (Ajustes → Acerca del dispositivo → 7 toques en "Número de compilación"), luego Ajustes →
+     Sistema → Opciones para desarrolladores → "Depuración USB", y lo conecte por cable. Si
+     sale `unauthorized`, que acepte el aviso en la pantalla marcando "Permitir siempre".
+     Cuando esté como `device`, avisa de que se borrará todo, confirma y ejecuta
+     `adb -s <serial> reboot recovery`.
+   - Si no arranca o está bloqueado: apagado del todo, mantener POWER + VOLUMEN ARRIBA hasta
+     el logo (si arranca normal, repetir con POWER + VOLUMEN ABAJO). Si sale "Select Boot
+     Mode": volumen arriba marca "Recovery Mode" y volumen abajo entra.
+3. **Recovery**: en la pantalla "No command" (robot tumbado), mantener POWER y dar un toque a
+   VOLUMEN ARRIBA. En el menú, los botones de volumen mueven y POWER elige: "Wipe
+   data/factory reset" → "Factory data reset" → al terminar, "Reboot system now".
+4. **Primer arranque**: idioma, wifi, **ninguna cuenta de Google** ("Omitir" en todo), sin
+   bloqueo de pantalla, hasta llegar al escritorio.
+5. **Depuración otra vez** (el reset la borra): opciones de desarrollador y "Depuración USB"
+   como antes, y conectar por cable (lo recomendable). Si no hay manera por USB (en Windows a
+   veces falta el driver), "Depuración inalámbrica" en la misma wifi: "Vincular dispositivo
+   con código" → `adb pair IP:puerto código`, y después `adb connect IP:puerto` con la
+   dirección de la pantalla principal de depuración inalámbrica. Ojo: la inalámbrica se cae
+   cuando el terminal reinicia `system_server` o se reinicia; hay que volver a activarla y el
+   puerto cambia.
+6. **Comprobaciones**:
+   - `getprop ro.product.manufacturer`, `ro.product.brand`, `ro.product.model`: alguno debe
+     contener una de las `huellas` del perfil. Si no, avisa y pregunta.
+   - `dumpsys device_policy`: sin administradores de dispositivo ni propietarios. Si los hay,
+     adb no puede quitarlos: Ajustes → Seguridad → Administradores de dispositivos →
+     Desactivar.
+   - `dumpsys account`: 0 cuentas.
+7. **Limpieza**: saca `pm list packages --user 0` y trabaja solo con los de las listas que
+   estén instalados. Cuenta cuántos son y pide confirmación.
+   - `pm uninstall --user 0 <pkg>` (con `-k` si `conservar_datos` es true) para `desinstalar`
+     y después `play_services`, **siempre al final**.
+   - `pm disable-user --user 0 <pkg>` para `deshabilitar`.
+   - Después **espera 30 segundos y ejecuta `adb -s <serial> shell sync`**: Android guarda las
+     desinstalaciones con retardo y el paso siguiente puede tumbar `system_server`; si pasa
+     antes de guardarse, vuelven.
+8. **Apps**:
+   - `settings put global verifier_verify_adb_installs 0`.
+   - RustDesk: el `rustdesk*.apk` más reciente de Descargas/Downloads; si no hay, el de la
+     última release de https://github.com/rustdesk/rustdesk/releases/latest según
+     `ro.product.cpu.abi` (arm64-v8a → `aarch64`, armeabi-v7a → `armv7`, si no `universal`).
+   - Loyverse: solo si hay un `Loyverse*.apk` (pregunta si quieren instalarlo).
+   - `adb -s <serial> install -r <apk>`. El primero sin Play Services suele fallar porque
+     `system_server` se reinicia una vez: es normal, no es un bootloop. Espera ~15 s a que
+     `getprop sys.boot_completed` dé 1 (reconecta si es inalámbrica) y reintenta, hasta 3
+     veces.
+   - `cmd deviceidle whitelist +com.carriez.flutter_hbb` (y `+com.loyverse.sale` si se
+     instaló), para que Android no los duerma.
+9. **Verificación**: ningún paquete de `desinstalar`/`play_services` instalado (si alguno ha
+   vuelto, quítalo otra vez, espera 30 s y `sync`); los de `deshabilitar` en
+   `pm list packages -d`; el paquete de `impresora` presente; `com.carriez.flutter_hbb`
+   instalado; sin administradores. Ofrece reiniciar (`adb reboot`), esperar al arranque,
+   repetir la verificación y mirar `logcat -b crash -d` por apps que fallen en bucle.
+10. **Final**: que abra RustDesk y le dé los permisos que pide (captura de pantalla y
+    accesibilidad), que inicie sesión en Loyverse y, si quiere, desactive la depuración.
 
-Resume al final qué se quitó, qué se deshabilitó, qué se instaló y cualquier cosa que no salió.
+Acaba con un resumen: qué se quitó, qué se deshabilitó, qué se instaló y lo que no salió.
+
+## Deshacer
+
+Nada se borra de la partición de sistema: `cmd package install-existing <pkg>` devuelve un
+paquete desinstalado y `pm enable <pkg>` uno deshabilitado. Un restablecimiento de fábrica lo
+devuelve todo.

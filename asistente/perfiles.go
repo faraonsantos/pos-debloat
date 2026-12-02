@@ -1,6 +1,9 @@
 package main
 
-import "strings"
+import (
+	"encoding/json"
+	"strings"
+)
 
 // Perfil describe qué se hace con un modelo de terminal.
 //
@@ -10,22 +13,22 @@ import "strings"
 //
 // Si cambias una lista aquí, cámbiala también en el script correspondiente.
 type Perfil struct {
-	ID     string
-	Nombre string
+	ID     string `json:"id"`
+	Nombre string `json:"nombre"`
 	// Subcadenas (en minúsculas) que deben aparecer en fabricante, marca o modelo.
-	Huellas []string
+	Huellas []string `json:"huellas"`
 	// Se desinstalan para el usuario 0, en este orden.
-	Desinstalar []string
+	Desinstalar []string `json:"desinstalar"`
 	// Familia Play Services: se quita al final, si no fallan las apps de Google que quedan.
-	PlayServices []string
+	PlayServices []string `json:"play_services"`
 	// Se deshabilitan (pm disable-user): sin Play Services fallan en bucle.
-	Deshabilitar []string
+	Deshabilitar []string `json:"deshabilitar"`
 	// pm uninstall -k (conserva datos y caché del paquete).
-	ConservarDatos bool
+	ConservarDatos bool `json:"conservar_datos"`
 	// Paquete del servicio de impresora, para comprobar que sigue ahí al final.
-	Impresora string
+	Impresora string `json:"impresora"`
 	// Paquetes que este terminal necesita y no se tocan nunca, además de los de bootloop.
-	Proteger []string
+	Proteger []string `json:"proteger"`
 }
 
 // Quitar cualquiera de estos deja el terminal en bootloop: system_server no arranca y
@@ -169,4 +172,18 @@ func (p Perfil) Coincide(fabricante, marca, modelo string) bool {
 // TodosAQuitar devuelve los paquetes a desinstalar, con Play Services al final.
 func (p Perfil) TodosAQuitar() []string {
 	return append(append([]string{}, p.Desinstalar...), p.PlayServices...)
+}
+
+// perfilesJSON es lo que lleva la skill de Claude Code (perfiles.json), generado desde aquí.
+func perfilesJSON() []byte {
+	b, _ := json.MarshalIndent(struct {
+		Nota     string   `json:"_nota"`
+		Bootloop []string `json:"bootloop"`
+		Perfiles []Perfil `json:"perfiles"`
+	}{
+		Nota:     "Generado desde asistente/perfiles.go con: go run ./asistente -exportar-perfiles. No editar a mano.",
+		Bootloop: bootloop,
+		Perfiles: perfiles,
+	}, "", "  ")
+	return append(b, '\n')
 }
