@@ -6,9 +6,9 @@ import (
 )
 
 func TestParsearDispositivos(t *testing.T) {
-	out := "* daemon started successfully\nList of devices attached\nVA1425A741395          device usb:1-1 product:V3H model:V3H device:V3H transport_id:1\n192.168.1.50:37123     device product:x model:I23M02 device:x\nABC unauthorized usb:1-2 transport_id:3\n"
+	out := "* daemon started successfully\nList of devices attached\nSN0000000001          device usb:1-1 product:V3H model:V3H device:V3H transport_id:1\n192.168.1.50:37123     device product:x model:I23M02 device:x\nABC unauthorized usb:1-2 transport_id:3\n"
 	ds := parsearDispositivos(out)
-	want := []Dispositivo{{"VA1425A741395", "device", "V3H"}, {"192.168.1.50:37123", "device", "I23M02"}, {"ABC", "unauthorized", ""}}
+	want := []Dispositivo{{"SN0000000001", "device", "V3H"}, {"192.168.1.50:37123", "device", "I23M02"}, {"ABC", "unauthorized", ""}}
 	if !reflect.DeepEqual(ds, want) {
 		t.Fatalf("%+v", ds)
 	}
